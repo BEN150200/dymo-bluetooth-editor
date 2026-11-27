@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DYMO label editor</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">▚▞ dymo<span>label</span></div>
+    <div class="actions">
+      <button id="btn-new" title="Start a new label">New</button>
+      <button id="btn-import" title="Load a .json design">Import</button>
+      <button id="btn-export" title="Save the design as .json">Export</button>
+      <button id="btn-font" title="Add a .ttf/.otf/.bdf/.pcf font">+ Font</button>
+      <button id="btn-print" class="primary" title="Ctrl+Enter">Print</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="stage">
+      <div class="tape-wrap">
+        <div class="tape"><img id="preview" alt="Label preview"></div>
+      </div>
+      <div class="stage-info">
+        <span id="info">…</span>
+        <label class="zoom">Zoom <input id="zoom" type="range" min="2" max="16" value="8"></label>
+      </div>
+      <div id="status" class="status" hidden></div>
+      <ul id="warnings" class="warnings"></ul>
+    </section>
+
+    <section class="panels">
+      <aside class="panel">
+        <h2>Label</h2>
+        <div id="global-fields" class="fields"></div>
+      </aside>
+      <div class="panel">
+        <div class="blocks-head">
+          <h2>Blocks</h2>
+          <div class="add">
+            <button data-add="text">+ Text</button>
+            <button data-add="image">+ Image</button>
+            <button data-add="space">+ Space</button>
+            <button data-add="separator">+ Separator</button>
+          </div>
+        </div>
+        <div id="blocks"></div>
+      </div>
+    </section>
+  </main>
+
+  <input type="file" id="file-font" accept=".ttf,.otf,.ttc,.bdf,.pcf,.gz" hidden>
+  <input type="file" id="file-design" accept=".json,application/json" hidden>
+  <script src="/app.js"></script>
+</body>
+</html>

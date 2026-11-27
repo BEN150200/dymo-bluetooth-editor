@@ -1,0 +1,89 @@
+:root {
+  --bg: #121412;
+  --panel: #1b1e1b;
+  --panel-2: #232723;
+  --line: #2f342f;
+  --text: #d8dfd6;
+  --muted: #8a9488;
+  --accent: #9be564;
+  --accent-ink: #0e140a;
+  --danger: #ff7a6b;
+  --warn: #ffcf5c;
+  --tape: #f4f1e8;
+  font-family: "JetBrains Mono", "Fira Code", "DejaVu Sans Mono", ui-monospace, monospace;
+  font-size: 13px;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--text); }
+button, input, select, textarea { font: inherit; color: inherit; }
+
+.topbar {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  padding: 10px 18px; border-bottom: 1px solid var(--line); background: var(--panel);
+  position: sticky; top: 0; z-index: 5;
+}
+.brand { font-weight: 700; letter-spacing: .04em; color: var(--accent); }
+.brand span { color: var(--text); }
+.actions { display: flex; gap: 6px; flex-wrap: wrap; }
+
+button {
+  background: var(--panel-2); border: 1px solid var(--line); border-radius: 6px;
+  padding: 6px 11px; cursor: pointer;
+}
+button:hover { border-color: var(--muted); }
+button:disabled { opacity: .5; cursor: progress; }
+button.primary { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); font-weight: 700; }
+button.icon { padding: 3px 7px; }
+button.danger:hover { border-color: var(--danger); color: var(--danger); }
+
+main { padding: 18px; display: grid; gap: 18px; }
+
+.stage { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 18px; }
+.tape-wrap { overflow-x: auto; padding: 18px 4px; }
+.tape {
+  display: inline-block; background: var(--tape); padding: 10px 0; border-radius: 3px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, .45);
+}
+#preview { display: block; image-rendering: pixelated; image-rendering: crisp-edges; }
+.stage-info { display: flex; justify-content: space-between; align-items: center; color: var(--muted); gap: 12px; flex-wrap: wrap; }
+.zoom { display: flex; align-items: center; gap: 8px; }
+
+.status { margin-top: 10px; padding: 8px 12px; border-radius: 6px; background: var(--panel-2); }
+.status.ok { color: var(--accent); }
+.status.error { color: var(--danger); }
+.status.busy { color: var(--warn); }
+.warnings { margin: 8px 0 0; padding: 0; list-style: none; color: var(--warn); }
+.warnings li::before { content: "! "; }
+
+.panels { display: grid; grid-template-columns: minmax(260px, 320px) 1fr; gap: 18px; align-items: start; }
+@media (max-width: 860px) { .panels { grid-template-columns: 1fr; } }
+.panel { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; }
+h2 { margin: 0 0 12px; font-size: 12px; text-transform: uppercase; letter-spacing: .12em; color: var(--muted); }
+
+.blocks-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 12px; }
+.blocks-head h2 { margin: 0; }
+.add { display: flex; gap: 6px; flex-wrap: wrap; }
+
+.fields { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 10px 12px; }
+.field { display: flex; flex-direction: column; gap: 4px; color: var(--muted); font-size: 12px; }
+.field.wide { grid-column: 1 / -1; }
+.field.check { flex-direction: row; align-items: center; gap: 8px; color: var(--text); }
+.field input:not([type=checkbox]), .field select, .field textarea {
+  background: var(--bg); border: 1px solid var(--line); border-radius: 5px; padding: 6px 8px; width: 100%;
+}
+.field textarea { resize: vertical; min-height: 46px; }
+.field input:focus, .field select:focus, .field textarea:focus { outline: none; border-color: var(--accent); }
+.field .hint { color: var(--muted); font-size: 11px; opacity: .8; }
+.file-row { display: flex; gap: 8px; align-items: center; color: var(--text); }
+.file-row span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+.block { border: 1px solid var(--line); border-radius: 8px; background: var(--panel-2); margin-bottom: 10px; }
+.block.hidden-block { opacity: .5; }
+.block-head { display: flex; align-items: center; gap: 8px; padding: 8px 10px; border-bottom: 1px solid var(--line); }
+.block-head .title { font-weight: 700; color: var(--accent); }
+.block-head .summary { flex: 1; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.block-head .tools { display: flex; gap: 4px; }
+.block .fields { padding: 12px 10px; }
+.empty { color: var(--muted); padding: 20px; text-align: center; border: 1px dashed var(--line); border-radius: 8px; }
